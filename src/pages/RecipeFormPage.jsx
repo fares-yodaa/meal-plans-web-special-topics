@@ -16,6 +16,11 @@ export default function RecipeFormPage() {
   const [loadError, setLoadError] = useState('');
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
+  const [search, setSearch] = useState('');
+  const [results, setResults] = useState([]);
+  const [searching, setSearching] = useState(false);
+  const [searched, setSearched] = useState(false);
+  const [searchError, setSearchError] = useState('');
 
   useEffect(() => {
     if (!id) {
@@ -59,6 +64,40 @@ export default function RecipeFormPage() {
   function handleChange(event) {
     const { name, value } = event.target;
     setForm((current) => ({ ...current, [name]: value }));
+  }
+
+  async function handleSearch(event) {
+    event.preventDefault();
+    setSearchError('');
+    setResults([]);
+    setSearched(false);
+
+    if (!search.trim()) {
+      setSearchError('Please enter a recipe name to search.');
+      return;
+    }
+
+    setSearching(true);
+    try {
+      const data = await api('/api/themealdb/search?q=' + encodeURIComponent(search.trim()));
+      setResults(data.meals);
+      setSearched(true);
+    } catch (err) {
+      setSearchError(err.message);
+    } finally {
+      setSearching(false);
+    }
+  }
+
+  function useRecipe(meal) {
+    setForm((current) => ({
+      ...current,
+      title: meal.title,
+      category: meal.category,
+      description: meal.description,
+      image_url: meal.image_url
+    }));
+    setError('');
   }
 
   async function handleSubmit(event) {
@@ -114,51 +153,90 @@ export default function RecipeFormPage() {
       <p><Link className="back-link" to="/recipes">Back to Recipes</Link></p>
       <h1>{id ? 'Edit Recipe' : 'Add Recipe'}</h1>
 
-      <div className="card recipe-form">
-        <h2>Recipe Details</h2>
-        {loading ? (
-          <p>Loading recipe...</p>
-        ) : loadError ? (
-          <p className="error error-banner" role="alert">{loadError}</p>
-        ) : (
-          <form onSubmit={handleSubmit} noValidate>
-            <div className="field">
-              <label htmlFor="title">Title *</label>
-              <input id="title" name="title" value={form.title} onChange={handleChange} required />
-            </div>
-            <div className="field">
-              <label htmlFor="description">Description</label>
-              <textarea id="description" name="description" rows={4} value={form.description} onChange={handleChange} />
-            </div>
-            <div className="form-row">
-              <div className="field">
-                <label htmlFor="category">Category</label>
-                <input id="category" name="category" value={form.category} onChange={handleChange} />
-              </div>
-              <div className="field">
-                <label htmlFor="cost_per_serving">Cost per serving (JOD) *</label>
-                <input
-                  id="cost_per_serving"
-                  name="cost_per_serving"
-                  type="text"
-                  inputMode="decimal"
-                  value={form.cost_per_serving}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
-            </div>
-            <div className="field">
-              <label htmlFor="image_url">Image URL</label>
-              <input id="image_url" name="image_url" value={form.image_url} onChange={handleChange} />
-            </div>
-            {error && <p className="error error-banner" role="alert">{error}</p>}
-            <div className="actions">
-              <button type="submit" disabled={saving}>{saving ? 'Saving...' : 'Save Recipe'}</button>
-              <Link className="button secondary" to="/recipes">Cancel</Link>
-            </div>
+      <div className="recipe-layout">
+        <div className="card side-card">
+          <h2>Find a recipe on TheMealDB</h2>
+          <form className="search-form" onSubmit={handleSearch} noValidate>
+            <input
+              type="search"
+              aria-label="Search TheMealDB"
+              placeholder="Search TheMealDB..."
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+            <button type="submit" disabled={searching || loading || Boolean(loadError)}>
+              {searching ? 'Searching...' : 'Search TheMealDB'}
+            </button>
           </form>
-        )}
+
+          {searching && <p>Searching TheMealDB...</p>}
+          {searchError && <p className="error error-banner" role="alert">{searchError}</p>}
+          {searched && results.length === 0 && <p>No recipes found on TheMealDB.</p>}
+
+          <div className="stack">
+            {results.map((meal) => (
+              <div className="card mealdb-result" key={meal.id} onClick={() => useRecipe(meal)}>
+                <div>
+                  <strong>{meal.title}</strong>
+                  <p>{meal.category}</p>
+                </div>
+                <button type="button" className="secondary" onClick={(event) => {
+                  event.stopPropagation();
+                  useRecipe(meal);
+                }}>
+                  Use Recipe
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="card recipe-form">
+          <h2>Recipe Details</h2>
+          {loading ? (
+            <p>Loading recipe...</p>
+          ) : loadError ? (
+            <p className="error error-banner" role="alert">{loadError}</p>
+          ) : (
+            <form onSubmit={handleSubmit} noValidate>
+              <div className="field">
+                <label htmlFor="title">Title *</label>
+                <input id="title" name="title" value={form.title} onChange={handleChange} required />
+              </div>
+              <div className="field">
+                <label htmlFor="description">Description</label>
+                <textarea id="description" name="description" rows={4} value={form.description} onChange={handleChange} />
+              </div>
+              <div className="form-row">
+                <div className="field">
+                  <label htmlFor="category">Category</label>
+                  <input id="category" name="category" value={form.category} onChange={handleChange} />
+                </div>
+                <div className="field">
+                  <label htmlFor="cost_per_serving">Cost per serving (JOD) *</label>
+                  <input
+                    id="cost_per_serving"
+                    name="cost_per_serving"
+                    type="text"
+                    inputMode="decimal"
+                    value={form.cost_per_serving}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+              </div>
+              <div className="field">
+                <label htmlFor="image_url">Image URL</label>
+                <input id="image_url" name="image_url" value={form.image_url} onChange={handleChange} />
+              </div>
+              {error && <p className="error error-banner" role="alert">{error}</p>}
+              <div className="actions">
+                <button type="submit" disabled={saving}>{saving ? 'Saving...' : 'Save Recipe'}</button>
+                <Link className="button secondary" to="/recipes">Cancel</Link>
+              </div>
+            </form>
+          )}
+        </div>
       </div>
     </section>
   );

@@ -7,6 +7,7 @@ import RegisterPage from './pages/RegisterPage.jsx';
 import RecipesPage from './pages/RecipesPage.jsx';
 import RecipeFormPage from './pages/RecipeFormPage.jsx';
 import PlansPage from './pages/PlansPage.jsx';
+import PlanDetailPage from './pages/PlanDetailPage.jsx';
 import UsersPage from './pages/UsersPage.jsx';
 
 export default function App() {
@@ -23,6 +24,7 @@ export default function App() {
           <Route path="/recipes/new" element={<ProtectedRoute adminOnly><RecipeFormPage /></ProtectedRoute>} />
           <Route path="/recipes/:id/edit" element={<ProtectedRoute adminOnly><RecipeFormPage /></ProtectedRoute>} />
           <Route path="/plans" element={<ProtectedRoute><PlansPage /></ProtectedRoute>} />
+          <Route path="/plans/:id" element={<ProtectedRoute><PlanDetailPage /></ProtectedRoute>} />
           <Route path="/users" element={<ProtectedRoute adminOnly><UsersPage /></ProtectedRoute>} />
           <Route path="*" element={<Navigate to="/recipes" replace />} />
         </Routes>

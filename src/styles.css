@@ -359,3 +359,129 @@ input, textarea, select {
     gap: 0;
   }
 }
+
+.two-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.recipe-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.recipe-layout .recipe-form {
+  order: -1;
+  max-width: none;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.section-title {
+  margin-bottom: 4px;
+}
+
+.side-card h2 {
+  font-size: 20px;
+}
+
+.side-card {
+  background: #fafafa;
+  min-width: 0;
+}
+
+.plan-card-header, .meal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.plan-card h3, .plan-title {
+  overflow-wrap: anywhere;
+}
+
+.plan-card h3, .day-card h3 {
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.plan-card p, .day-card p {
+  margin: 8px 0 0;
+}
+
+.meal-row {
+  padding: 4px 0;
+  overflow-wrap: anywhere;
+}
+
+.meal-row + .meal-row {
+  border-top: 1px solid #eee;
+  padding-top: 8px;
+  margin-top: 4px;
+}
+
+.meal-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.muted {
+  color: #666;
+  margin-bottom: 0;
+}
+
+.add-error {
+  margin: 12px 0 0;
+}
+
+.mealdb-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.mealdb-result p {
+  margin: 0;
+  color: #666;
+}
+
+.mealdb-result button, .search-form button {
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .two-column, .recipe-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mobile-first {
+    order: -1;
+  }
+
+  .recipe-layout .recipe-form {
+    order: 0;
+  }
+
+  .create-plan-numbers, .add-meal-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
