@@ -8,15 +8,22 @@ export async function api(path, options = {}) {
     headers.Authorization = 'Bearer ' + token;
   }
 
-  const response = await fetch(API_URL + path, {
-    ...options,
-    headers: { ...headers, ...options.headers }
-  });
+  let response;
+  try {
+    response = await fetch(API_URL + path, {
+      ...options,
+      headers: { ...headers, ...options.headers }
+    });
+  } catch {
+    throw new Error('Cannot connect to the server. Please try again.');
+  }
 
   const data = response.status === 204 ? null : await response.json().catch(() => null);
 
   if (!response.ok) {
-    throw new Error(data?.message || 'Something went wrong. Please try again.');
+    const error = new Error(data?.message || data?.error || 'Something went wrong. Please try again.');
+    error.status = response.status;
+    throw error;
   }
 
   return data;
