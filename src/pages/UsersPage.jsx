@@ -68,10 +68,10 @@ export default function UsersPage() {
             <tbody>
               {users.map((item) => (
                 <tr key={item.id}>
-                  <td>{item.name}</td>
-                  <td>{item.email}</td>
-                  <td>{item.role}</td>
-                  <td>
+                  <td data-label="Name">{item.name}</td>
+                  <td data-label="Email">{item.email}</td>
+                  <td data-label="Role">{item.role}</td>
+                  <td data-label="Action">
                     {item.id === user.id ? (
                       'You'
                     ) : (

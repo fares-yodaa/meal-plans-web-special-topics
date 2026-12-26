@@ -233,6 +233,16 @@ input, textarea, select {
     width: 100%;
     margin-left: 0;
     gap: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+  }
+
+  .edit-name-fields {
+    flex-wrap: wrap;
+  }
+
+  .edit-name-fields input {
+    flex: 1 0 100%;
   }
 
   .nav-user {
@@ -249,9 +259,52 @@ input, textarea, select {
     padding: 20px;
   }
 
-  th, td {
-    padding: 8px 4px;
-    font-size: 13px;
+  .table-wrapper thead {
+    display: none;
+  }
+
+  .table-wrapper table,
+  .table-wrapper tbody,
+  .table-wrapper tr,
+  .table-wrapper td {
+    display: block;
+    width: 100%;
+  }
+
+  .table-wrapper table {
+    background: transparent;
+  }
+
+  .table-wrapper tr {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+
+  .table-wrapper td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border: 0;
+    border-bottom: 1px solid #eee;
+    padding: 8px 0;
+    font-size: 14px;
+    text-align: right;
+  }
+
+  .table-wrapper td:last-child {
+    border-bottom: 0;
+    padding-bottom: 2px;
+  }
+
+  .table-wrapper td::before {
+    content: attr(data-label);
+    font-weight: bold;
+    color: #555;
+    text-align: left;
   }
 
   td button {
@@ -483,5 +536,16 @@ input, textarea, select {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .add-meal-fields {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .side-card h2 {
+    font-size: 18px;
   }
 }
