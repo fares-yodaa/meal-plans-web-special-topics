@@ -37,7 +37,7 @@ export default function LoginPage() {
 
   return (
     <section className="card auth-card">
-      <p className="auth-brand">Meal Plan</p>
+      <p className="auth-brand">EatEase</p>
       <h1>Sign In</h1>
       <form onSubmit={handleSubmit}>
         <div className="field">

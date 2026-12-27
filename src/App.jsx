@@ -11,11 +11,11 @@ import PlanDetailPage from './pages/PlanDetailPage.jsx';
 import UsersPage from './pages/UsersPage.jsx';
 
 export default function App() {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
 
   return (
     <>
-      {user && <Navbar />}
+      {!loading && <Navbar key={user ? user.id : "visitor"} />}
       <main className="container">
         <Routes>
           <Route path="/login" element={<LoginPage />} />
