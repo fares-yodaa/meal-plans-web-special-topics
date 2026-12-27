@@ -94,69 +94,108 @@ export default function PlansPage() {
   }
 
   return (
-    <section>
+    <section className="plans-page">
       <div className="page-header">
-        <h1>My Plans</h1>
+        <div>
+          <h1>My Plans</h1>
+          <p className="page-description">Create meal plans and keep track of what you spend.</p>
+        </div>
       </div>
 
-      <div className="two-column">
-        <div className="stack">
-          <h2 className="section-title">Your Plans</h2>
-          {deleteError && <p className="error error-banner" role="alert">{deleteError}</p>}
-          {loading ? (
-            <p>Loading plans...</p>
-          ) : error ? (
-            <p className="error error-banner" role="alert">{error}</p>
-          ) : plans.length === 0 ? (
-            <p>No meal plans yet. Create a plan to get started.</p>
-          ) : (
-            plans.map((plan) => (
-              <div className="card plan-card" key={plan.id}>
-                <div className="plan-card-header">
-                  <h3>{plan.name}</h3>
-                  <div className="actions">
-                    <Link className="button secondary" to={'/plans/' + plan.id}>Open Plan</Link>
-                    <button
-                      type="button"
-                      className="secondary"
-                      disabled={deleting !== null}
-                      onClick={() => handleDelete(plan)}
-                    >
-                      {deleting === plan.id ? 'Deleting...' : 'Delete'}
-                    </button>
-                  </div>
-                </div>
-                <p>Budget: {money(plan.budget)} | People: {plan.people}</p>
-                <p>Total: {money(plan.total_cost)}</p>
-              </div>
-            ))
-          )}
-        </div>
-
-        <div className="card side-card mobile-first">
-          <h2>Create a Plan</h2>
-          <form onSubmit={handleCreate} noValidate>
+      <div className="card create-plan-card">
+        <h2>Create a Plan</h2>
+        <form onSubmit={handleCreate} noValidate>
+          <div className="create-plan-fields">
             <div className="field">
               <label htmlFor="plan-name">Plan name</label>
-              <input id="plan-name" name="name" value={form.name} onChange={handleChange} required />
+              <input id="plan-name" name="name" placeholder="e.g. Weekly meals" value={form.name} onChange={handleChange} required />
             </div>
-            <div className="create-plan-numbers">
-              <div className="field">
-                <label htmlFor="plan-budget">Budget (JOD)</label>
-                <input id="plan-budget" name="budget" type="text" inputMode="decimal" value={form.budget} onChange={handleChange} required />
-              </div>
-              <div className="field">
-                <label htmlFor="plan-people">Number of people</label>
-                <input id="plan-people" name="people" type="text" inputMode="numeric" value={form.people} onChange={handleChange} required />
-              </div>
+            <div className="field">
+              <label htmlFor="plan-budget">Budget (JOD)</label>
+              <input id="plan-budget" name="budget" type="text" inputMode="decimal" placeholder="30.00" value={form.budget} onChange={handleChange} required />
             </div>
-            {formError && <p className="error error-banner" role="alert">{formError}</p>}
-            <button className="full-width" type="submit" disabled={saving || loading}>
+            <div className="field">
+              <label htmlFor="plan-people">Number of people</label>
+              <input id="plan-people" name="people" type="text" inputMode="numeric" value={form.people} onChange={handleChange} required />
+            </div>
+            <button className="btn btn-primary create-plan-submit" type="submit" disabled={saving || loading}>
               {saving ? 'Creating...' : 'Create Plan'}
             </button>
-          </form>
-        </div>
+          </div>
+          {formError && <p className="error error-banner add-error" role="alert">{formError}</p>}
+        </form>
       </div>
+
+      <div className="plans-list-header">
+        <h2>Your Plans</h2>
+        {!loading && !error && (
+          <span className="badge">{plans.length} {plans.length === 1 ? 'plan' : 'plans'}</span>
+        )}
+      </div>
+
+      {deleteError && <p className="error error-banner" role="alert">{deleteError}</p>}
+      {loading ? (
+        <p className="status-message" role="status">Loading plans...</p>
+      ) : error ? (
+        <p className="error error-banner" role="alert">{error}</p>
+      ) : plans.length === 0 ? (
+        <div className="card empty-state">
+          <h2>No meal plans yet</h2>
+          <p className="muted">Create a plan above to start choosing your meals.</p>
+        </div>
+      ) : (
+        <div className="plans-grid">
+          {plans.map((plan) => {
+            const total = Number(plan.total_cost);
+            const budget = Number(plan.budget);
+            const percentage = budget > 0 ? (total / budget) * 100 : 0;
+            const remaining = budget - total;
+            const fillClass = percentage > 100 ? 'budget-fill over-budget' : percentage >= 90 ? 'budget-fill near-budget' : 'budget-fill';
+
+            return (
+              <article className="card plan-card" key={plan.id}>
+                <div className="plan-card-header">
+                  <h3><Link to={'/plans/' + plan.id}>{plan.name}</Link></h3>
+                  <span className="badge">{plan.people} {Number(plan.people) === 1 ? 'person' : 'people'}</span>
+                </div>
+
+                <div className="plan-card-cost">
+                  <strong>{money(total)}</strong>
+                  <span>of {money(budget)}</span>
+                </div>
+
+                <div
+                  className="budget-bar budget-bar-mini"
+                  role="progressbar"
+                  aria-label={'Budget used for ' + plan.name}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={Math.round(Math.min(Math.max(percentage, 0), 100))}
+                >
+                  <div className={fillClass} style={{ width: Math.min(Math.max(percentage, 0), 100) + '%' }} />
+                </div>
+
+                <div className="plan-card-summary">
+                  <span>{Math.round(percentage)}% of budget used</span>
+                  <span>{remaining >= 0 ? money(remaining) + ' remaining' : money(Math.abs(remaining)) + ' over budget'}</span>
+                </div>
+
+                <div className="actions plan-card-actions">
+                  <Link className="btn btn-primary" to={'/plans/' + plan.id}>Open Plan</Link>
+                  <button
+                    type="button"
+                    className="btn btn-danger-soft"
+                    disabled={deleting !== null}
+                    onClick={() => handleDelete(plan)}
+                  >
+                    {deleting === plan.id ? 'Deleting...' : 'Delete'}
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
     </section>
   );
 }

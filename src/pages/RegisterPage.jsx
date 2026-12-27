@@ -41,32 +41,37 @@ export default function RegisterPage() {
     return <p>Loading...</p>;
   }
   if (user) {
-    return <Navigate to="/recipes" replace />;
+    return <Navigate to="/dashboard" replace />;
   }
 
   return (
     <section className="card auth-card">
-      <p className="auth-brand">Meal Plan</p>
-      <h1>Register</h1>
+      <div className="auth-header">
+        <span className="brand-mark auth-mark" aria-hidden="true">E</span>
+        <p className="auth-brand">EatEase</p>
+        <h1>Create your account</h1>
+        <p className="auth-description">Plan your meals and stay within your budget.</p>
+      </div>
       <form onSubmit={handleSubmit}>
         <div className="field">
           <label htmlFor="name">Name</label>
-          <input id="name" autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} maxLength={100} required />
+          <input id="name" placeholder="Your name" autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} maxLength={100} required />
         </div>
         <div className="field">
           <label htmlFor="email">Email</label>
-          <input id="email" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
+          <input id="email" type="email" placeholder="you@example.com" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
         </div>
         <div className="field">
           <label htmlFor="password">Password</label>
-          <input id="password" type="password" autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} minLength={6} required />
+          <input id="password" type="password" autoComplete="new-password" aria-describedby="password-hint" value={password} onChange={(event) => setPassword(event.target.value)} minLength={6} required />
+          <p id="password-hint" className="field-hint">Use at least 6 characters.</p>
         </div>
-        {error && <p className="error" role="alert">{error}</p>}
-        <button type="submit" className="full-width" disabled={saving}>
+        {error && <p className="error error-banner" role="alert">{error}</p>}
+        <button type="submit" className="btn btn-primary full-width" disabled={saving}>
           {saving ? 'Creating account...' : 'Create Account'}
         </button>
       </form>
-      <p className="auth-footer">Already have an account? <Link to="/login">Sign In</Link></p>
+      <p className="auth-footer">Already have an account? <Link to="/login">Sign in</Link></p>
     </section>
   );
 }
