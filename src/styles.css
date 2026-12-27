@@ -1629,3 +1629,254 @@ button.btn-danger-soft:hover:not(:disabled), .btn.btn-danger-soft:hover {
     padding-top: var(--space-3);
   }
 }
+
+.detail-back {
+  display: inline-block;
+  margin-bottom: var(--space-3);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.detail-back:hover {
+  text-decoration: underline;
+}
+
+.plan-detail-page > .page-header {
+  margin-bottom: var(--space-5);
+}
+
+.plan-edit-form {
+  margin-bottom: var(--space-5);
+  border-color: var(--accent-border);
+}
+
+.plan-edit-form h2, .plan-overview h2, .add-meal-card h2, .detail-section-title {
+  margin: 0;
+  font-size: 20px;
+}
+
+.plan-edit-form h2 {
+  margin-bottom: var(--space-4);
+}
+
+.plan-edit-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.plan-edit-fields .field {
+  min-width: 0;
+}
+
+.plan-overview {
+  margin-bottom: var(--space-6);
+  border-top: 4px solid var(--accent);
+}
+
+.plan-overview-header, .day-card-header, .plan-overview-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.plan-overview-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+}
+
+.plan-overview-stats > div {
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-muted);
+  border-radius: var(--radius-md);
+}
+
+.plan-overview-stats span {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.plan-overview-stats strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.plan-overview-footer {
+  margin-top: var(--space-2);
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.day-card {
+  padding: var(--space-4) var(--space-5);
+}
+
+.day-card-header {
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.day-card h3 {
+  margin: 0;
+  color: var(--accent-hover);
+}
+
+.day-card-header > span {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.day-card .meal-row {
+  flex-wrap: nowrap;
+  gap: var(--space-3);
+  padding: var(--space-3) 0 0;
+  margin: 0;
+  border: 0;
+}
+
+.meal-image {
+  display: block;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+}
+
+.meal-image.recipe-placeholder {
+  display: flex;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.meal-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: var(--space-1);
+}
+
+.meal-info strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.meal-info span {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.meal-remove {
+  flex-shrink: 0;
+}
+
+.add-meal-card {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  min-width: 0;
+}
+
+.add-meal-card h2 {
+  margin-bottom: var(--space-4);
+}
+
+.selected-meal-cost {
+  margin: 0 0 var(--space-4);
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+@media (min-width: 768px) and (max-width: 1000px) {
+  .plan-detail-layout {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .day-card {
+    padding: var(--space-4);
+  }
+
+  .day-card .meal-row {
+    gap: var(--space-2);
+  }
+
+  .meal-image {
+    width: 44px;
+    height: 44px;
+  }
+
+  .meal-remove {
+    padding: var(--space-2);
+  }
+}
+
+@media (max-width: 768px) {
+  .plan-detail-layout .add-meal-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .plan-detail-page > .page-header {
+    margin-bottom: var(--space-4);
+  }
+
+  .plan-overview {
+    margin-bottom: var(--space-5);
+  }
+
+  .plan-overview-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .plan-overview-stats > div {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .plan-overview-stats strong {
+    font-size: 19px;
+  }
+
+  .plan-edit-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--space-3);
+  }
+
+  .plan-edit-fields .field:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .plan-detail-layout .add-meal-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .day-card {
+    padding: var(--space-4);
+  }
+
+  .meal-image {
+    width: 48px;
+    height: 48px;
+  }
+
+  .meal-remove {
+    padding: var(--space-2);
+    font-size: 13px;
+  }
+}
