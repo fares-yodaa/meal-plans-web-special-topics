@@ -41,7 +41,7 @@ export default function RegisterPage() {
     return <p>Loading...</p>;
   }
   if (user) {
-    return <Navigate to="/recipes" replace />;
+    return <Navigate to="/dashboard" replace />;
   }
 
   return (
