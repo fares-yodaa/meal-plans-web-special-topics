@@ -471,15 +471,6 @@ label {
   margin-bottom: var(--space-1);
 }
 
-.side-card h2 {
-  font-size: 20px;
-}
-
-.side-card {
-  background: var(--surface-muted);
-  min-width: 0;
-}
-
 .plan-card-header, .meal-row {
   display: flex;
   align-items: center;
@@ -510,13 +501,6 @@ label {
   border-top: 1px solid var(--border);
   padding-top: var(--space-2);
   margin-top: var(--space-1);
-}
-
-.meal-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-left: auto;
 }
 
 .muted {
@@ -552,15 +536,11 @@ label {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .mobile-first {
-    order: -1;
-  }
-
   .recipe-layout .recipe-form {
     order: 0;
   }
 
-  .create-plan-numbers, .add-meal-fields {
+  .add-meal-fields {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-2);
@@ -573,9 +553,6 @@ label {
     gap: 0;
   }
 
-  .side-card h2 {
-    font-size: 18px;
-  }
 }
 
 button, .button, .btn {
