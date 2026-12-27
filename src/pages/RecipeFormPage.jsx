@@ -119,6 +119,10 @@ export default function RecipeFormPage() {
       setError('Cost per serving must be a number greater than or equal to 0.');
       return;
     }
+    if (!/^\d+(\.\d{1,2})?$/.test(costText)) {
+      setError('Cost per serving can have at most two decimal places');
+      return;
+    }
     if (cost > 99999999.99) {
       setError('Cost per serving must be 99999999.99 or less.');
       return;

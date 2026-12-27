@@ -2,6 +2,17 @@
 
 React and Vite frontend for the Meal Plan budget app. Shoppers browse recipes and build meal plans within a set budget in JOD, and admins manage recipes and users.
 
+## Live Demo
+
+- Website: https://meal-plans-web-special-topics.vercel.app
+- API: https://meal-plans-api-speical-topics.vercel.app
+
+Shopper demo login:
+- Email: `shopper@mealplan.local`
+- Password: `Shopper123!`
+
+The admin login is shared with the instructor privately.
+
 ## Features
 
 - Sign in, register, and edit your name from the header
@@ -44,3 +55,26 @@ React and Vite frontend for the Meal Plan budget app. Shoppers browse recipes an
 6. **One Plan** (`/plans/:id`) — View meals by day, track total against budget, add or remove meals, rename, or delete the plan
 7. **Users** (`/users`) — Admin list of accounts with user deletion
 - **Edit Name** — Inline form opened from the top header bar
+
+## API Endpoints Used
+
+- `POST /api/auth/register` — Create a shopper account
+- `POST /api/auth/login` — Sign in
+- `GET /api/auth/me` — Load the signed-in user
+- `PATCH /api/auth/me` — Update the signed-in user's name
+- `GET /api/recipes` — List recipes
+- `GET /api/recipes?search=` — Search recipes
+- `GET /api/recipes/:id` — Load a recipe into the edit form
+- `POST /api/recipes` — Create a recipe (admin only)
+- `PUT /api/recipes/:id` — Update a recipe (admin only)
+- `DELETE /api/recipes/:id` — Delete a recipe (admin only)
+- `GET /api/plans` — List the signed-in user's meal plans
+- `POST /api/plans` — Create a meal plan
+- `GET /api/plans/:id` — Load one meal plan and its meals
+- `PUT /api/plans/:id` — Rename a meal plan
+- `DELETE /api/plans/:id` — Delete a meal plan
+- `POST /api/plans/:id/meals` — Add a recipe to a day
+- `DELETE /api/plans/:id/meals/:mealId` — Remove a recipe from a plan
+- `GET /api/users` — List users (admin only)
+- `DELETE /api/users/:id` — Delete a user (admin only)
+- `GET /api/themealdb/search?q=` — Search TheMealDB to fill in the recipe form (admin only)
