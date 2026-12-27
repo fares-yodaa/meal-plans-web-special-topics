@@ -21,6 +21,7 @@ export default function RecipeFormPage() {
   const [searching, setSearching] = useState(false);
   const [searched, setSearched] = useState(false);
   const [searchError, setSearchError] = useState('');
+  const [failedPreview, setFailedPreview] = useState('');
 
   useEffect(() => {
     if (!id) {
@@ -152,15 +153,25 @@ export default function RecipeFormPage() {
     }
   }
 
+  const preview = form.image_url.trim();
+
   return (
-    <section>
-      <p><Link className="back-link" to="/recipes">Back to Recipes</Link></p>
-      <h1>{id ? 'Edit Recipe' : 'Add Recipe'}</h1>
+    <section className="recipe-form-page">
+      <Link className="back-link detail-back" to="/recipes">← Back to Recipes</Link>
+      <div className="page-header">
+        <div>
+          <h1>{id ? 'Edit Recipe' : 'Add Recipe'}</h1>
+          <p className="page-description">
+            {id ? 'Update the details, photo and cost of this recipe.' : 'Add a recipe for shoppers to plan their meals.'}
+          </p>
+        </div>
+      </div>
 
       <div className="recipe-layout">
-        <div className="card side-card">
+        <div className="card mealdb-card">
           <h2>Find a recipe on TheMealDB</h2>
-          <form className="search-form" onSubmit={handleSearch} noValidate>
+          <p className="mealdb-description">Choose a result to fill in the recipe details.</p>
+          <form className="search-form mealdb-search" onSubmit={handleSearch} noValidate>
             <input
               type="search"
               aria-label="Search TheMealDB"
@@ -168,23 +179,24 @@ export default function RecipeFormPage() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
             />
-            <button type="submit" disabled={searching || loading || Boolean(loadError)}>
+            <button type="submit" className="btn btn-primary" disabled={searching || loading || Boolean(loadError)}>
               {searching ? 'Searching...' : 'Search TheMealDB'}
             </button>
           </form>
 
-          {searching && <p>Searching TheMealDB...</p>}
+          {searching && <p className="muted" role="status">Searching TheMealDB...</p>}
           {searchError && <p className="error error-banner" role="alert">{searchError}</p>}
-          {searched && results.length === 0 && <p>No recipes found on TheMealDB.</p>}
+          {searched && results.length === 0 && <p className="muted">No recipes found on TheMealDB.</p>}
 
-          <div className="stack">
+          <div className="stack mealdb-results">
             {results.map((meal) => (
               <div className="card mealdb-result" key={meal.id} onClick={() => useRecipe(meal)}>
-                <div>
+                {meal.image_url && <img className="mealdb-image" src={meal.image_url} alt="" />}
+                <div className="mealdb-info">
                   <strong>{meal.title}</strong>
                   <p>{meal.category}</p>
                 </div>
-                <button type="button" className="secondary" onClick={(event) => {
+                <button type="button" className="btn btn-secondary" onClick={(event) => {
                   event.stopPropagation();
                   useRecipe(meal);
                 }}>
@@ -198,23 +210,23 @@ export default function RecipeFormPage() {
         <div className="card recipe-form">
           <h2>Recipe Details</h2>
           {loading ? (
-            <p>Loading recipe...</p>
+            <p className="status-message" role="status">Loading recipe...</p>
           ) : loadError ? (
             <p className="error error-banner" role="alert">{loadError}</p>
           ) : (
             <form onSubmit={handleSubmit} noValidate>
               <div className="field">
                 <label htmlFor="title">Title *</label>
-                <input id="title" name="title" value={form.title} onChange={handleChange} required />
+                <input id="title" name="title" placeholder="Recipe title" value={form.title} onChange={handleChange} required />
               </div>
               <div className="field">
                 <label htmlFor="description">Description</label>
-                <textarea id="description" name="description" rows={4} value={form.description} onChange={handleChange} />
+                <textarea id="description" name="description" rows={3} placeholder="Describe the recipe" value={form.description} onChange={handleChange} />
               </div>
-              <div className="form-row">
+              <div className="form-row recipe-form-row">
                 <div className="field">
                   <label htmlFor="category">Category</label>
-                  <input id="category" name="category" value={form.category} onChange={handleChange} />
+                  <input id="category" name="category" placeholder="e.g. Main" value={form.category} onChange={handleChange} />
                 </div>
                 <div className="field">
                   <label htmlFor="cost_per_serving">Cost per serving (JOD) *</label>
@@ -223,20 +235,35 @@ export default function RecipeFormPage() {
                     name="cost_per_serving"
                     type="text"
                     inputMode="decimal"
+                    placeholder="0.00"
+                    aria-describedby="cost-hint"
                     value={form.cost_per_serving}
                     onChange={handleChange}
                     required
                   />
+                  <p id="cost-hint" className="field-hint">Up to two decimal places.</p>
                 </div>
               </div>
               <div className="field">
                 <label htmlFor="image_url">Image URL</label>
-                <input id="image_url" name="image_url" value={form.image_url} onChange={handleChange} />
+                <input id="image_url" name="image_url" type="url" placeholder="https://example.com/recipe.jpg" value={form.image_url} onChange={handleChange} />
+                {preview && (
+                  <div className="recipe-preview">
+                    {failedPreview === preview ? (
+                      <p className="muted">Unable to load this image. Check the image URL.</p>
+                    ) : (
+                      <>
+                        <img src={preview} alt="Recipe preview" onError={() => setFailedPreview(preview)} />
+                        <span>Image preview</span>
+                      </>
+                    )}
+                  </div>
+                )}
               </div>
               {error && <p className="error error-banner" role="alert">{error}</p>}
-              <div className="actions">
-                <button type="submit" disabled={saving}>{saving ? 'Saving...' : 'Save Recipe'}</button>
-                <Link className="button secondary" to="/recipes">Cancel</Link>
+              <div className="actions recipe-form-actions">
+                <button type="submit" className="btn btn-primary" disabled={saving}>{saving ? 'Saving...' : 'Save Recipe'}</button>
+                <Link className="btn btn-secondary" to="/recipes">Cancel</Link>
               </div>
             </form>
           )}
