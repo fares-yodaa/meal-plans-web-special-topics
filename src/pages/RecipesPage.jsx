@@ -69,33 +69,52 @@ export default function RecipesPage() {
   }
 
   return (
-    <section>
+    <section className="recipes-page">
       <div className="page-header">
-        <h1>Recipes</h1>
-        {isAdmin && <Link className="button" to="/recipes/new">+ Add Recipe</Link>}
+        <div>
+          <h1>Recipes</h1>
+          <p className="page-description">Find meals that fit your taste and your budget.</p>
+        </div>
+        {isAdmin && <Link className="btn btn-primary" to="/recipes/new">+ Add Recipe</Link>}
       </div>
 
-      <form className="search-form" onSubmit={handleSearch}>
+      <form className="card search-form recipes-search" onSubmit={handleSearch} role="search">
+        <label className="sr-only" htmlFor="recipe-search">Search recipes</label>
         <input
+          id="recipe-search"
           type="search"
-          aria-label="Search recipes"
           placeholder="Search recipes..."
           value={search}
           onChange={(event) => setSearch(event.target.value)}
         />
-        <button type="submit">Search</button>
+        <button type="submit" className="btn btn-primary">Search</button>
+        {query && (
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => {
+              setSearch('');
+              setQuery('');
+            }}
+          >
+            Clear
+          </button>
+        )}
       </form>
 
       {deleteError && <p className="error error-banner" role="alert">{deleteError}</p>}
 
       {loading ? (
-        <p>Loading recipes...</p>
+        <p className="status-message" role="status">Loading recipes...</p>
       ) : error ? (
         <p className="error error-banner" role="alert">{error}</p>
       ) : recipes.length === 0 ? (
-        <p>No recipes found.</p>
+        <div className="card empty-state">
+          <h2>No recipes found</h2>
+          <p className="muted">Try another search to find a meal.</p>
+        </div>
       ) : (
-        <div className="grid">
+        <div className="grid recipes-grid">
           {recipes.map((recipe) => (
             <RecipeCard
               key={recipe.id}
